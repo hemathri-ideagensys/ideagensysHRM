@@ -31,9 +31,9 @@ class Conf
         $this->dbPort = '3306';
         if (defined('ENVIRONMENT') && ENVIRONMENT == 'test') {
             $prefix = defined('TEST_DB_PREFIX') ? TEST_DB_PREFIX : '';
-            $this->dbName = $prefix . 'test_orangehrm';
+            $this->dbName = $prefix . 'test_ideagensysHRM';
         } else {
-            $this->dbName = 'orangehrm';
+            $this->dbName = 'ideagensysHRM';
         }
         $this->dbUser = 'root';
         $this->dbPass = '';

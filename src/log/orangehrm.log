@@ -2,3 +2,1280 @@
 [2026-11-19T11:30:09.916995+01:00] orangehrm.ERROR: #0 C:\xampp\htdocs\orangehrm\src\vendor\symfony\event-dispatcher\EventDispatcher.php(230): OrangeHRM\Time\Subscriber\TimesheetPeriodSubscriber->onRequestEvent(Object(Symfony\Component\HttpKernel\Event\RequestEvent), 'kernel.request', Object(OrangeHRM\Framework\Event\EventDispatcher)) #1 C:\xampp\htdocs\orangehrm\src\vendor\symfony\event-dispatcher\EventDispatcher.php(59): Symfony\Component\EventDispatcher\EventDispatcher->callListeners(Array, 'kernel.request', Object(Symfony\Component\HttpKernel\Event\RequestEvent)) #2 C:\xampp\htdocs\orangehrm\src\vendor\symfony\http-kernel\HttpKernel.php(139): Symfony\Component\EventDispatcher\EventDispatcher->dispatch(Object(Symfony\Component\HttpKernel\Event\RequestEvent), 'kernel.request') #3 C:\xampp\htdocs\orangehrm\src\vendor\symfony\http-kernel\HttpKernel.php(75): Symfony\Component\HttpKernel\HttpKernel->handleRaw(Object(OrangeHRM\Framework\Http\Request), 1) #4 C:\xampp\htdocs\orangehrm\src\lib\framework\Framework.php(157): Symfony\Component\HttpKernel\HttpKernel->handle(Object(OrangeHRM\Framework\Http\Request), 1, true) #5 C:\xampp\htdocs\orangehrm\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request)) #6 {main} [] []
 [2026-11-20T06:14:08.370583+01:00] orangehrm.ERROR:  [] []
 [2026-11-20T06:14:08.373401+01:00] orangehrm.ERROR: #0 C:\xampp\htdocs\orangehrm\src\vendor\symfony\event-dispatcher\EventDispatcher.php(230): OrangeHRM\Authentication\Subscriber\AuthenticationSubscriber->onControllerEvent(Object(Symfony\Component\HttpKernel\Event\ControllerEvent), 'kernel.controll...', Object(OrangeHRM\Framework\Event\EventDispatcher)) #1 C:\xampp\htdocs\orangehrm\src\vendor\symfony\event-dispatcher\EventDispatcher.php(59): Symfony\Component\EventDispatcher\EventDispatcher->callListeners(Array, 'kernel.controll...', Object(Symfony\Component\HttpKernel\Event\ControllerEvent)) #2 C:\xampp\htdocs\orangehrm\src\vendor\symfony\http-kernel\HttpKernel.php(151): Symfony\Component\EventDispatcher\EventDispatcher->dispatch(Object(Symfony\Component\HttpKernel\Event\ControllerEvent), 'kernel.controll...') #3 C:\xampp\htdocs\orangehrm\src\vendor\symfony\http-kernel\HttpKernel.php(75): Symfony\Component\HttpKernel\HttpKernel->handleRaw(Object(OrangeHRM\Framework\Http\Request), 1) #4 C:\xampp\htdocs\orangehrm\src\lib\framework\Framework.php(157): Symfony\Component\HttpKernel\HttpKernel->handle(Object(OrangeHRM\Framework\Http\Request), 1, true) #5 C:\xampp\htdocs\orangehrm\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request)) #6 {main} [] []
+[04-Dec-2026 12:07:14 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php:33
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(33): PDO->__construct('mysql:host=loca...', 'root', Object(SensitiveParameterValue), Array)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Driver\PDO\Exception: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\Exception.php:28
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(40): Doctrine\DBAL\Driver\PDO\Exception::new(Object(PDOException))
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Exception\ConnectionException: An exception occurred in the driver: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php:101
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1943): Doctrine\DBAL\Driver\API\MySQL\ExceptionConverter->convert(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1891): Doctrine\DBAL\Connection->handleDriverException(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(380): Doctrine\DBAL\Connection->convertException(Object(Doctrine\DBAL\Driver\PDO\Exception))
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#8 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#13 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#16 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#17 {main}
+  thrown in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php on line 101
+[04-Dec-2026 12:10:30 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php:33
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(33): PDO->__construct('mysql:host=loca...', 'root', Object(SensitiveParameterValue), Array)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Driver\PDO\Exception: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\Exception.php:28
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(40): Doctrine\DBAL\Driver\PDO\Exception::new(Object(PDOException))
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Exception\ConnectionException: An exception occurred in the driver: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php:101
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1943): Doctrine\DBAL\Driver\API\MySQL\ExceptionConverter->convert(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1891): Doctrine\DBAL\Connection->handleDriverException(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(380): Doctrine\DBAL\Connection->convertException(Object(Doctrine\DBAL\Driver\PDO\Exception))
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#8 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#13 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#16 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#17 {main}
+  thrown in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php on line 101
+[04-Dec-2026 12:13:14 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php:33
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(33): PDO->__construct('mysql:host=loca...', 'root', Object(SensitiveParameterValue), Array)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Driver\PDO\Exception: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\Exception.php:28
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(40): Doctrine\DBAL\Driver\PDO\Exception::new(Object(PDOException))
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Exception\ConnectionException: An exception occurred in the driver: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php:101
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1943): Doctrine\DBAL\Driver\API\MySQL\ExceptionConverter->convert(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1891): Doctrine\DBAL\Connection->handleDriverException(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(380): Doctrine\DBAL\Connection->convertException(Object(Doctrine\DBAL\Driver\PDO\Exception))
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#8 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#13 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#16 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#17 {main}
+  thrown in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php on line 101
+[04-Dec-2026 12:13:15 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php:33
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(33): PDO->__construct('mysql:host=loca...', 'root', Object(SensitiveParameterValue), Array)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Driver\PDO\Exception: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\Exception.php:28
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(40): Doctrine\DBAL\Driver\PDO\Exception::new(Object(PDOException))
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Exception\ConnectionException: An exception occurred in the driver: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php:101
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1943): Doctrine\DBAL\Driver\API\MySQL\ExceptionConverter->convert(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1891): Doctrine\DBAL\Connection->handleDriverException(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(380): Doctrine\DBAL\Connection->convertException(Object(Doctrine\DBAL\Driver\PDO\Exception))
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#8 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#13 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#16 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#17 {main}
+  thrown in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php on line 101
+[04-Dec-2026 12:13:15 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php:33
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(33): PDO->__construct('mysql:host=loca...', 'root', Object(SensitiveParameterValue), Array)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Driver\PDO\Exception: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\Exception.php:28
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(40): Doctrine\DBAL\Driver\PDO\Exception::new(Object(PDOException))
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Exception\ConnectionException: An exception occurred in the driver: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php:101
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1943): Doctrine\DBAL\Driver\API\MySQL\ExceptionConverter->convert(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1891): Doctrine\DBAL\Connection->handleDriverException(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(380): Doctrine\DBAL\Connection->convertException(Object(Doctrine\DBAL\Driver\PDO\Exception))
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#8 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#13 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#16 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#17 {main}
+  thrown in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php on line 101
+[04-Dec-2026 12:13:15 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php:33
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(33): PDO->__construct('mysql:host=loca...', 'root', Object(SensitiveParameterValue), Array)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Driver\PDO\Exception: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\Exception.php:28
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(40): Doctrine\DBAL\Driver\PDO\Exception::new(Object(PDOException))
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Exception\ConnectionException: An exception occurred in the driver: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php:101
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1943): Doctrine\DBAL\Driver\API\MySQL\ExceptionConverter->convert(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1891): Doctrine\DBAL\Connection->handleDriverException(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(380): Doctrine\DBAL\Connection->convertException(Object(Doctrine\DBAL\Driver\PDO\Exception))
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#8 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#13 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#16 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#17 {main}
+  thrown in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php on line 101
+[04-Dec-2026 12:13:15 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php:33
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(33): PDO->__construct('mysql:host=loca...', 'root', Object(SensitiveParameterValue), Array)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Driver\PDO\Exception: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\Exception.php:28
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(40): Doctrine\DBAL\Driver\PDO\Exception::new(Object(PDOException))
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Exception\ConnectionException: An exception occurred in the driver: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php:101
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1943): Doctrine\DBAL\Driver\API\MySQL\ExceptionConverter->convert(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1891): Doctrine\DBAL\Connection->handleDriverException(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(380): Doctrine\DBAL\Connection->convertException(Object(Doctrine\DBAL\Driver\PDO\Exception))
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#8 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#13 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#16 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#17 {main}
+  thrown in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php on line 101
+[04-Dec-2026 12:13:16 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php:33
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(33): PDO->__construct('mysql:host=loca...', 'root', Object(SensitiveParameterValue), Array)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Driver\PDO\Exception: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\Exception.php:28
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(40): Doctrine\DBAL\Driver\PDO\Exception::new(Object(PDOException))
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Exception\ConnectionException: An exception occurred in the driver: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php:101
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1943): Doctrine\DBAL\Driver\API\MySQL\ExceptionConverter->convert(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1891): Doctrine\DBAL\Connection->handleDriverException(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(380): Doctrine\DBAL\Connection->convertException(Object(Doctrine\DBAL\Driver\PDO\Exception))
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#8 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#13 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#16 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#17 {main}
+  thrown in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php on line 101
+[04-Dec-2026 12:13:16 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php:33
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(33): PDO->__construct('mysql:host=loca...', 'root', Object(SensitiveParameterValue), Array)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Driver\PDO\Exception: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\Exception.php:28
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(40): Doctrine\DBAL\Driver\PDO\Exception::new(Object(PDOException))
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Exception\ConnectionException: An exception occurred in the driver: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php:101
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1943): Doctrine\DBAL\Driver\API\MySQL\ExceptionConverter->convert(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1891): Doctrine\DBAL\Connection->handleDriverException(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(380): Doctrine\DBAL\Connection->convertException(Object(Doctrine\DBAL\Driver\PDO\Exception))
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#8 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#13 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#16 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#17 {main}
+  thrown in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php on line 101
+[04-Dec-2026 12:13:16 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php:33
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(33): PDO->__construct('mysql:host=loca...', 'root', Object(SensitiveParameterValue), Array)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Driver\PDO\Exception: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\Exception.php:28
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(40): Doctrine\DBAL\Driver\PDO\Exception::new(Object(PDOException))
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Exception\ConnectionException: An exception occurred in the driver: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php:101
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1943): Doctrine\DBAL\Driver\API\MySQL\ExceptionConverter->convert(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1891): Doctrine\DBAL\Connection->handleDriverException(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(380): Doctrine\DBAL\Connection->convertException(Object(Doctrine\DBAL\Driver\PDO\Exception))
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#8 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#13 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#16 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#17 {main}
+  thrown in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php on line 101
+[04-Dec-2026 12:13:16 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php:33
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(33): PDO->__construct('mysql:host=loca...', 'root', Object(SensitiveParameterValue), Array)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Driver\PDO\Exception: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\Exception.php:28
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(40): Doctrine\DBAL\Driver\PDO\Exception::new(Object(PDOException))
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Exception\ConnectionException: An exception occurred in the driver: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php:101
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1943): Doctrine\DBAL\Driver\API\MySQL\ExceptionConverter->convert(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1891): Doctrine\DBAL\Connection->handleDriverException(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(380): Doctrine\DBAL\Connection->convertException(Object(Doctrine\DBAL\Driver\PDO\Exception))
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#8 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#13 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#16 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#17 {main}
+  thrown in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php on line 101
+[04-Dec-2026 12:13:17 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php:33
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(33): PDO->__construct('mysql:host=loca...', 'root', Object(SensitiveParameterValue), Array)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Driver\PDO\Exception: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\Exception.php:28
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(40): Doctrine\DBAL\Driver\PDO\Exception::new(Object(PDOException))
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Exception\ConnectionException: An exception occurred in the driver: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php:101
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1943): Doctrine\DBAL\Driver\API\MySQL\ExceptionConverter->convert(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1891): Doctrine\DBAL\Connection->handleDriverException(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(380): Doctrine\DBAL\Connection->convertException(Object(Doctrine\DBAL\Driver\PDO\Exception))
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#8 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#13 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#16 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#17 {main}
+  thrown in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php on line 101
+[04-Dec-2026 12:13:17 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php:33
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(33): PDO->__construct('mysql:host=loca...', 'root', Object(SensitiveParameterValue), Array)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Driver\PDO\Exception: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\Exception.php:28
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(40): Doctrine\DBAL\Driver\PDO\Exception::new(Object(PDOException))
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Exception\ConnectionException: An exception occurred in the driver: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php:101
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1943): Doctrine\DBAL\Driver\API\MySQL\ExceptionConverter->convert(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1891): Doctrine\DBAL\Connection->handleDriverException(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(380): Doctrine\DBAL\Connection->convertException(Object(Doctrine\DBAL\Driver\PDO\Exception))
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#8 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#13 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#16 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#17 {main}
+  thrown in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php on line 101
+[04-Dec-2026 12:13:17 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php:33
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(33): PDO->__construct('mysql:host=loca...', 'root', Object(SensitiveParameterValue), Array)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Driver\PDO\Exception: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\Exception.php:28
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(40): Doctrine\DBAL\Driver\PDO\Exception::new(Object(PDOException))
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Exception\ConnectionException: An exception occurred in the driver: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php:101
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1943): Doctrine\DBAL\Driver\API\MySQL\ExceptionConverter->convert(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1891): Doctrine\DBAL\Connection->handleDriverException(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(380): Doctrine\DBAL\Connection->convertException(Object(Doctrine\DBAL\Driver\PDO\Exception))
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#8 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#13 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#16 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#17 {main}
+  thrown in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php on line 101
+[04-Dec-2026 12:13:17 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php:33
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(33): PDO->__construct('mysql:host=loca...', 'root', Object(SensitiveParameterValue), Array)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Driver\PDO\Exception: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\Exception.php:28
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(40): Doctrine\DBAL\Driver\PDO\Exception::new(Object(PDOException))
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Exception\ConnectionException: An exception occurred in the driver: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php:101
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1943): Doctrine\DBAL\Driver\API\MySQL\ExceptionConverter->convert(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1891): Doctrine\DBAL\Connection->handleDriverException(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(380): Doctrine\DBAL\Connection->convertException(Object(Doctrine\DBAL\Driver\PDO\Exception))
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#8 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#13 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#16 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#17 {main}
+  thrown in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php on line 101
+[04-Dec-2026 12:13:17 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php:33
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(33): PDO->__construct('mysql:host=loca...', 'root', Object(SensitiveParameterValue), Array)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Driver\PDO\Exception: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\Exception.php:28
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(40): Doctrine\DBAL\Driver\PDO\Exception::new(Object(PDOException))
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Exception\ConnectionException: An exception occurred in the driver: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php:101
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1943): Doctrine\DBAL\Driver\API\MySQL\ExceptionConverter->convert(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1891): Doctrine\DBAL\Connection->handleDriverException(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(380): Doctrine\DBAL\Connection->convertException(Object(Doctrine\DBAL\Driver\PDO\Exception))
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#8 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#13 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#16 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#17 {main}
+  thrown in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php on line 101
+[04-Dec-2026 12:13:18 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php:33
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(33): PDO->__construct('mysql:host=loca...', 'root', Object(SensitiveParameterValue), Array)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Driver\PDO\Exception: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\Exception.php:28
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(40): Doctrine\DBAL\Driver\PDO\Exception::new(Object(PDOException))
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Exception\ConnectionException: An exception occurred in the driver: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php:101
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1943): Doctrine\DBAL\Driver\API\MySQL\ExceptionConverter->convert(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1891): Doctrine\DBAL\Connection->handleDriverException(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(380): Doctrine\DBAL\Connection->convertException(Object(Doctrine\DBAL\Driver\PDO\Exception))
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#8 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#13 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#16 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#17 {main}
+  thrown in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php on line 101
+[04-Dec-2026 12:13:18 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php:33
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(33): PDO->__construct('mysql:host=loca...', 'root', Object(SensitiveParameterValue), Array)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Driver\PDO\Exception: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\Exception.php:28
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(40): Doctrine\DBAL\Driver\PDO\Exception::new(Object(PDOException))
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Exception\ConnectionException: An exception occurred in the driver: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php:101
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1943): Doctrine\DBAL\Driver\API\MySQL\ExceptionConverter->convert(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1891): Doctrine\DBAL\Connection->handleDriverException(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(380): Doctrine\DBAL\Connection->convertException(Object(Doctrine\DBAL\Driver\PDO\Exception))
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#8 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#13 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#16 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#17 {main}
+  thrown in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php on line 101
+[04-Dec-2026 12:13:18 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php:33
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(33): PDO->__construct('mysql:host=loca...', 'root', Object(SensitiveParameterValue), Array)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Driver\PDO\Exception: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\Exception.php:28
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(40): Doctrine\DBAL\Driver\PDO\Exception::new(Object(PDOException))
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Exception\ConnectionException: An exception occurred in the driver: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php:101
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1943): Doctrine\DBAL\Driver\API\MySQL\ExceptionConverter->convert(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1891): Doctrine\DBAL\Connection->handleDriverException(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(380): Doctrine\DBAL\Connection->convertException(Object(Doctrine\DBAL\Driver\PDO\Exception))
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#8 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#13 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#16 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#17 {main}
+  thrown in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php on line 101
+[04-Dec-2026 12:17:25 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php:33
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(33): PDO->__construct('mysql:host=loca...', 'root', Object(SensitiveParameterValue), Array)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Driver\PDO\Exception: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\Exception.php:28
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\MySQL\Driver.php(40): Doctrine\DBAL\Driver\PDO\Exception::new(Object(PDOException))
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(378): Doctrine\DBAL\Driver\PDO\MySQL\Driver->connect(Object(SensitiveParameterValue))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#16 {main}
+
+Next Doctrine\DBAL\Exception\ConnectionException: An exception occurred in the driver: SQLSTATE[HY000] [1049] Unknown database 'orangehrm' in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php:101
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1943): Doctrine\DBAL\Driver\API\MySQL\ExceptionConverter->convert(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1891): Doctrine\DBAL\Connection->handleDriverException(Object(Doctrine\DBAL\Driver\PDO\Exception), NULL)
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(380): Doctrine\DBAL\Connection->convertException(Object(Doctrine\DBAL\Driver\PDO\Exception))
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1659): Doctrine\DBAL\Connection->connect()
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1082): Doctrine\DBAL\Connection->getWrappedConnection()
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#7 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#8 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#12 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#13 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#14 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#15 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#16 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#17 {main}
+  thrown in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php on line 101
+[04-Dec-2026 12:19:52 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'orangehrm.hs_hr_config' doesn't exist in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\Statement.php:130
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\Statement.php(130): PDOStatement->execute(NULL)
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1099): Doctrine\DBAL\Driver\PDO\Statement->execute()
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#7 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#11 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#12 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#13 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#14 {main}
+
+Next Doctrine\DBAL\Driver\PDO\Exception: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'orangehrm.hs_hr_config' doesn't exist in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\Exception.php:28
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\PDO\Statement.php(132): Doctrine\DBAL\Driver\PDO\Exception::new(Object(PDOException))
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1099): Doctrine\DBAL\Driver\PDO\Statement->execute()
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#6 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#7 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#11 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#12 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#13 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#14 {main}
+
+Next Doctrine\DBAL\Exception\TableNotFoundException: An exception occurred while executing a query: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'orangehrm.hs_hr_config' doesn't exist in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php:49
+Stack trace:
+#0 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1943): Doctrine\DBAL\Driver\API\MySQL\ExceptionConverter->convert(Object(Doctrine\DBAL\Driver\PDO\Exception), Object(Doctrine\DBAL\Query))
+#1 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1885): Doctrine\DBAL\Connection->handleDriverException(Object(Doctrine\DBAL\Driver\PDO\Exception), Object(Doctrine\DBAL\Query))
+#2 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Connection.php(1106): Doctrine\DBAL\Connection->convertExceptionDuringQuery(Object(Doctrine\DBAL\Driver\PDO\Exception), 'SELECT t0.name ...', Array, Array)
+#3 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(779): Doctrine\DBAL\Connection->executeQuery('SELECT t0.name ...', Array, Array)
+#4 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\Persisters\Entity\BasicEntityPersister.php(797): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->load(Array, NULL)
+#5 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityManager.php(530): Doctrine\ORM\Persisters\Entity\BasicEntityPersister->loadById(Array)
+#6 C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\orm\src\EntityRepository.php(196): Doctrine\ORM\EntityManager->find('OrangeHRM\\Entit...', Array, NULL, NULL)
+#7 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Dao\ConfigDao.php(54): Doctrine\ORM\EntityRepository->find('instance.identi...')
+#8 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(153): OrangeHRM\Core\Dao\ConfigDao->getValue('instance.identi...')
+#9 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\Service\ConfigService.php(431): OrangeHRM\Core\Service\ConfigService->_getConfigValue('instance.identi...')
+#10 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(110): OrangeHRM\Core\Service\ConfigService->getInstanceIdentifier()
+#11 C:\xampp\htdocs\orangeHRMS\src\plugins\orangehrmCorePlugin\config\CorePluginConfiguration.php(92): CorePluginConfiguration->registerCoreSubscribers()
+#12 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(138): CorePluginConfiguration->initialize(Object(OrangeHRM\Framework\Http\Request))
+#13 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(155): OrangeHRM\Framework\Framework->configurePlugins(Object(OrangeHRM\Framework\Http\Request))
+#14 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request))
+#15 {main}
+  thrown in C:\xampp\htdocs\orangeHRMS\src\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php on line 49
+[2026-12-07T06:20:51.763214+01:00] orangehrm.ERROR: No route found for "GET http://localhost/orangeHRMS/web/dist/my-favicon.png" (from "http://localhost/orangeHRMS/web/index.php/auth/login") [] []
+[2026-12-07T06:20:51.764638+01:00] orangehrm.ERROR: #0 C:\xampp\htdocs\orangeHRMS\src\vendor\symfony\event-dispatcher\EventDispatcher.php(230): Symfony\Component\HttpKernel\EventListener\RouterListener->onKernelRequest(Object(Symfony\Component\HttpKernel\Event\RequestEvent), 'kernel.request', Object(OrangeHRM\Framework\Event\EventDispatcher)) #1 C:\xampp\htdocs\orangeHRMS\src\vendor\symfony\event-dispatcher\EventDispatcher.php(59): Symfony\Component\EventDispatcher\EventDispatcher->callListeners(Array, 'kernel.request', Object(Symfony\Component\HttpKernel\Event\RequestEvent)) #2 C:\xampp\htdocs\orangeHRMS\src\vendor\symfony\http-kernel\HttpKernel.php(139): Symfony\Component\EventDispatcher\EventDispatcher->dispatch(Object(Symfony\Component\HttpKernel\Event\RequestEvent), 'kernel.request') #3 C:\xampp\htdocs\orangeHRMS\src\vendor\symfony\http-kernel\HttpKernel.php(75): Symfony\Component\HttpKernel\HttpKernel->handleRaw(Object(OrangeHRM\Framework\Http\Request), 1) #4 C:\xampp\htdocs\orangeHRMS\src\lib\framework\Framework.php(157): Symfony\Component\HttpKernel\HttpKernel->handle(Object(OrangeHRM\Framework\Http\Request), 1, true) #5 C:\xampp\htdocs\orangeHRMS\web\index.php(42): OrangeHRM\Framework\Framework->handleRequest(Object(OrangeHRM\Framework\Http\Request)) #6 {main} [] []

@@ -43,17 +43,6 @@ class HelpController extends AbstractVueController
      */
     public function handle(Request $request)
     {
-        if ($this->getHelpService()->isValidUrl()) {
-            try {
-                $label = $request->query->get('label');
-                $redirectUrl = $this->getHelpService()->getRedirectUrl($label);
-                return new RedirectResponse($redirectUrl);
-            } catch (Exception $e) {
-                $defaultRedirectUrl = $this->getHelpService()->getDefaultRedirectUrl();
-                return new RedirectResponse($defaultRedirectUrl);
-            }
-        } else {
-            throw new RequestForwardableException(ForbiddenController::class . '::handle');
-        }
+        return new RedirectResponse('https://www.ideagensys.com/');
     }
 }

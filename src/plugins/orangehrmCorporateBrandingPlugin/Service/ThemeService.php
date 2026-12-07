@@ -229,7 +229,7 @@ class ThemeService
         if ($this->getImageETag('client_logo') !== null) {
             return $request->getBaseUrl() . "/admin/theme/image/clientLogo?v=$assetsVersion";
         }
-        return $request->getBasePath() . "/images/orange.png?v=$assetsVersion";
+        return $request->getBasePath() . "/dist/my-favicon.png?v=$assetsVersion";
     }
 
     /**
@@ -242,7 +242,7 @@ class ThemeService
         if ($this->getImageETag('client_banner') !== null) {
             return $request->getBaseUrl() . "/admin/theme/image/clientBanner?v=$assetsVersion";
         }
-        return $request->getBasePath() . "/images/orangehrm-logo.png?v=$assetsVersion";
+        return $request->getBasePath() . "/images/my-logo.png?v=$assetsVersion";
     }
 
     /**
@@ -255,6 +255,6 @@ class ThemeService
         if ($this->getImageETag('login_banner') !== null) {
             return $request->getBaseUrl() . "/admin/theme/image/loginBanner?v=$assetsVersion";
         }
-        return $request->getBasePath() . "/images/ohrm_branding.png?v=$assetsVersion";
+        return $request->getBasePath() . "/images/my-logo.png?v=$assetsVersion";
     }
 }

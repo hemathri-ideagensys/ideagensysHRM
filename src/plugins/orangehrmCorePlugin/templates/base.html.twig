@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{% block title %}OrangeHRM{% endblock %}</title>
+  <title>{% block title %}IdeaGenSys{% endblock %}</title>
   {% block links %}{% endblock %}
   {% block stylesheets %}{% endblock %}
+
 </head>
 <body>
   <style>
@@ -15,7 +16,268 @@
         {{ key }}:{{ variable }};
     {% endfor %}
     }
+
+    /* Hide Facebook, Twitter, and YouTube; keep only LinkedIn */
+  .orangehrm-login-footer-sm a:nth-child(n+2) {
+    display: none !important;
+  }
+
+  .orangehrm-login-branding {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Reduce 2nd logo background */
+.orangehrm-login-logo {
+  padding: 0.4rem !important;
+  right: 17.5% !important;
+}
+
+/* Reduce 2nd logo image (default is 10rem) */
+.orangehrm-login-logo img {
+  width: 4rem !important;
+  height: auto !important;
+}
+
+.orangehrm-login-button {
+  color: #ffffff !important;
+  background-image: linear-gradient(90deg, #55B0B0 0%, #FFD05B 100%) !important;
+
+}
+.orangehrm-login-button:hover,
+.orangehrm-login-button:focus {
+  background-color: #7baeae !important;
+  background-image: linear-gradient(90deg, #70abab 0%, #ffdb81 100%) !important;
+}
+
+/* Desktop curvy background */
+.orangehrm-login-layout {
+  background-color: #FFD05B !important;
+  background-image: linear-gradient(180deg, #55B0B0 0%, #FFD05B 100%) !important;
+}
+
+/* Mobile curvy background */
+@media screen and (max-width: 799px) {
+  .orangehrm-login-layout-blob::before {
+    background-color: #FFD05B !important;
+  }
+}
+
+.oxd-topbar-header {
+  background-color: #55B0B0 !important;
+  background-image: linear-gradient(90deg, #55B0B0 0%, #FFD05B 90%) !important;
+}
+
+/* Active (selected) sidebar item */
+.oxd-main-menu-item.active {
+  background-color: #55B0B0 !important;
+  background-image: linear-gradient(90deg, #55B0B0 0%, #FFD05B 90%) !important;
+  color: #ffffff !important;
+}
+
+/* Hover highlight on sidebar items */
+.oxd-main-menu-item:hover {
+  background-color: rgba(105, 41, 144, 0.12) !important;
+}
+
+/* Normal (inactive) sub-menu tabs */
+.oxd-topbar-body-nav-tab {
+  background-color: #f8f9fa !important;
+  color: #64728c !important;
+}
+
+/* Active, visited & hovered sub-menu tabs */
+.oxd-topbar-body-nav-tab.--active,
+.oxd-topbar-body-nav-tab.--visited,
+.oxd-topbar-body-nav-tab:hover {
+  color: #55B0B0 !important;
+  background-color: rgba(105, 41, 144, 0.12) !important;
+}
+
+/* Dropdown arrow icon inside active/hovered tabs */
+.oxd-topbar-body-nav-tab.--active .oxd-icon,
+.oxd-topbar-body-nav-tab.--visited .oxd-icon,
+.oxd-topbar-body-nav-tab:hover .oxd-icon {
+  color: #55B0B0 !important;
+}
+
+/* 1. Sidebar (<) toggle button (normal, hover & focus) */
+.oxd-sidepanel button.oxd-main-menu-button,
+.oxd-sidepanel button.oxd-main-menu-button:hover,
+.oxd-sidepanel button.oxd-main-menu-button:focus {
+  background-color: #55B0B0 !important;
+  color: #ffffff !important;
+}
+
+/* 2. Dashboard profile image border */
+.orangehrm-attendance-card-profile-image img {
+  border-color: #55B0B0 !important;
+}
+
+/* 3. "Not Punched In" / "Punched In" text */
+.orangehrm-attendance-card-state {
+  color: #55B0B0 !important;
+}
+
+/* 4. Punch-in / Punch-out stopwatch button */
+.orangehrm-attendance-card-action,
+.orangehrm-attendance-card-action:hover,
+.orangehrm-attendance-card-action:focus {
+  background-color: #55B0B0 !important;
+  color: #ffffff !important;
+}
+
+/* 1. "Forgot your password?" link on Login page */
+.orangehrm-login-forgot-header,
+.orangehrm-login-forgot-header:hover {
+  color: #55B0B0 !important;
+}
+
+/* 2. Calendar selected date */
+.oxd-calendar-date.--selected {
+  background-color: #55B0B0 !important;
+  color: #ffffff !important;
+}
+
+/* 3. Calendar today & hover highlight */
+.oxd-calendar-date.--today,
+.oxd-calendar-date:hover {
+  background-color: rgba(105, 41, 144, 0.12) !important;
+  color: #55B0B0 !important;
+}
+
+/* 4. Calendar holiday text & Today/Clear/Close links */
+.oxd-calendar-date.--holiday-full,
+.oxd-date-input-link {
+  color: #55B0B0 !important;
+}
+
+/* Calendar month & year dropdown arrow icons */
+.oxd-calendar-selector-month .oxd-icon,
+.oxd-calendar-selector-year .oxd-icon {
+  color: #55B0B0 !important;
+}
+
+/* Optional: Previous/Next (< and >) month arrows in calendar header */
+.oxd-calendar-header .oxd-icon-button .oxd-icon {
+  color: #55B0B0 !important;
+}
+
+/* All solid buttons (Save, Add, Search, etc.) EXCEPT the Login button */
+.oxd-button--secondary:not(.orangehrm-login-button),
+.oxd-button--main:not(.orangehrm-login-button) {
+  background-color: #55B0B0 !important;
+  color: #ffffff !important;
+}
+.oxd-button--secondary:not(.orangehrm-login-button):hover,
+.oxd-button--secondary:not(.orangehrm-login-button):focus,
+.oxd-button--main:not(.orangehrm-login-button):hover,
+.oxd-button--main:not(.orangehrm-login-button):focus {
+  background-color: #55B0B0 !important;
+  color: #ffffff !important;
+}
+
+/* Outlined buttons (Cancel, Reset, etc.) */
+.oxd-button--ghost:not(.orangehrm-login-button) {
+  color: #55B0B0 !important;
+  border-color: #55B0B0 !important;
+}
+.oxd-button--ghost:not(.orangehrm-login-button):hover,
+.oxd-button--ghost:not(.orangehrm-login-button):focus {
+  color: #55B0B0 !important;
+  border-color: #55B0B0 !important;
+}
+
+/* Soft tinted buttons */
+.oxd-button--label:not(.orangehrm-login-button) {
+  color: #55B0B0 !important;
+  background-color: rgba(105, 41, 144, 0.12) !important;
+}
+
+/* Buzz active/clicked filter buttons */
+.orangehrm-post-filters .oxd-button--warn,
+.orangehrm-post-filters .oxd-button--label-warn,
+.orangehrm-post-filters .oxd-button--warn:hover,
+.orangehrm-post-filters .oxd-button--label-warn:hover,
+.orangehrm-post-filters .oxd-button--warn:focus,
+.orangehrm-post-filters .oxd-button--label-warn:focus {
+  background-color: #55B0B0 !important;
+  color: #ffffff !important;
+}
+
+/* Profile upload (+) button background & icon color */
+button.employee-image-action.oxd-icon-button,
+button.employee-image-action.oxd-icon-button:hover,
+button.employee-image-action.oxd-icon-button:focus {
+  background-color: #55B0B0 !important;
+  color: #ffffff !important;
+}
+
+button.employee-image-action.oxd-icon-button .oxd-icon {
+  color: #ffffff !important;
+}
+
+/* Center and fit the expanded sidebar logo */
+.oxd-brand {
+  justify-content: center !important;
+  padding: 1rem !important;
+}
+
+.oxd-brand-banner img {
+  width: 100% !important;
+  max-width: 180px !important;
+  height: auto !important;
+  max-height: 48px !important;
+  object-fit: contain !important;
+}
+
+/* Fit the collapsed sidebar icon */
+.oxd-brand-logo img {
+  width: 40px !important;
+  height: 40px !important;
+  object-fit: contain !important;
+}
+
+/* Pagination active page & hover color */
+button.oxd-pagination-page-item--page-selected,
+button.oxd-pagination-page-item--page:hover {
+  background-color: #4fa3a5 !important;
+  color: #ffffff !important;
+}
+
+.orangehrm-support-link,
+.orangehrm-support-link:hover {
+  color: #4fa3a5 !important;
+}
+
   </style>
+
+  <script>
+  (function () {
+    var myLinkedIn = "https://www.linkedin.com/company/ideagensyss/posts/";
+    var observer = new MutationObserver(function () {
+      var link = document.querySelector('.orangehrm-login-footer-sm a');
+      if (link) {
+        link.href = myLinkedIn;
+        observer.disconnect();
+      }
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+  })();
+
+  (function () {
+    var myEmail = "sales@ideagensys.com";
+    var observer = new MutationObserver(function () {
+      var link = document.querySelector('.orangehrm-support-link');
+      if (link) {
+        link.href = "mailto:" + myEmail;
+        link.textContent = myEmail;
+        observer.disconnect();
+      }
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+  })();
+</script>
 {% block body %}
 {% endblock %}
 {% block javascripts %}{% endblock %}
