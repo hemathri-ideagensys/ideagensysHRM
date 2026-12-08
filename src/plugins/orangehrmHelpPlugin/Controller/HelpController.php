@@ -46,3 +46,4 @@ class HelpController extends AbstractVueController
         return new RedirectResponse('https://www.ideagensys.com/');
     }
 }
+

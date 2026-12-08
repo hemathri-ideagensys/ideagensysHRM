@@ -127,3 +127,4 @@ class LoginController extends AbstractVueController implements PublicControllerI
         return $this->getSocialMediaAuthenticationService()->getAuthProviderDao()->getAuthProvidersForLoginPage();
     }
 }
+

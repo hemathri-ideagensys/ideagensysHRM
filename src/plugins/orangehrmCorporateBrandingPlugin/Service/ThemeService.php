@@ -258,3 +258,4 @@ class ThemeService
         return $request->getBasePath() . "/images/my-logo.png?v=$assetsVersion";
     }
 }
+

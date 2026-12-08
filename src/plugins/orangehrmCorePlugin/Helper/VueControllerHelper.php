@@ -216,11 +216,15 @@ class VueControllerHelper
             $user->getEmployee()->getFirstName() :
             $user->getUserRole()->getDisplayName();
         $lastName = $user->getEmployee() ? $user->getEmployee()->getLastName() : null;
+        $birthday = $user->getEmployee() ? $user->getEmployee()->getBirthday() : null;
+        $isBirthday = $birthday !== null && $birthday->format('m-d') === (new \DateTime('now'))->format('m-d');
+
         return [
             'firstName' => $firstName,
             'lastName' => $lastName,
             'profImgSrc' => $profileImgUrl,
             'hasPassword' => !is_null($user->getUserPassword()),
+            'isBirthday' => $isBirthday,
         ];
     }
 
@@ -309,3 +313,4 @@ class VueControllerHelper
             . $this->getCurrentModuleAndScreen()->getScreen();
     }
 }
+

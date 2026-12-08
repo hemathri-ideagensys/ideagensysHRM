@@ -13,7 +13,6 @@
   <link href="{{ publicPath }}/dist/css/app.css?v={{ assetsVersion }}" rel="stylesheet"/>
 {% endblock %}
 
-
 {% block body %}
   <noscript>
     <strong>
@@ -53,6 +52,264 @@
     <template v-slot:footer>{% include 'copyright.html.twig' %}<br></template>
     </oxd-layout>
   </div>
+
+  <button id="birthday-fab" onclick="openBirthdayModal()" title="Today's Birthdays"
+    style="display:none; position:fixed; bottom:24px; right:24px; z-index:9998; width:54px; height:54px; border-radius:50%; border:2px solid #ffffff; background:linear-gradient(135deg,#70abab,#ffdb81); font-size:24px; cursor:pointer; box-shadow:0 8px 24px rgba(15,23,42,0.22); align-items:center; justify-content:center;">
+    &#127874;
+    <span id="birthday-badge" style="display:none; position:absolute; top:-4px; right:-4px; min-width:20px; height:20px; padding:0 6px; border-radius:10px; background:#ef4444; color:#ffffff; font-size:11px; font-weight:800; line-height:20px; text-align:center; box-shadow:0 2px 6px rgba(0,0,0,0.25);">0</span>
+  </button>
+
+  <div id="birthday-modal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.52); z-index:9999; align-items:center; justify-content:center; backdrop-filter:blur(3px);">
+    <div style="background:#f8fafc; max-width:540px; width:92%; max-height:86vh; border-radius:20px; overflow:hidden; box-shadow:0 25px 50px rgba(15,23,42,0.3); display:flex; flex-direction:column; font-family:Nunito Sans,sans-serif;">
+      <div style="height:6px; flex-shrink:0; background:linear-gradient(90deg, #70abab 0%, #ffdb81 100%);"></div>
+      <div id="birthday-list" style="padding:20px; overflow-y:auto;"></div>
+      <div style="padding:12px 20px; border-top:1px solid #e2e8f0; text-align:right; background:#ffffff;">
+        <button onclick="document.getElementById('birthday-modal').style.display='none';"
+          style="background:#4fa3a5; color:#fff; border:none; border-radius:22px; padding:8px 26px; font-size:13px; font-weight:700; cursor:pointer; box-shadow:0 2px 6px rgba(79,163,165,0.3);">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var apiUrl = "{{ publicPath }}/birthday_api.php";
+      var me = {{ ((user.firstName ~ ' ' ~ user.lastName)|trim) | json_encode() | raw }};
+      var isDashboard = window.location.pathname.indexOf('/dashboard') !== -1;
+      var todayStr = new Date().toISOString().slice(0, 10);
+      var seenKey = 'bday_seen_' + me + '_' + todayStr;
+      var lastTotalForMe = 0;
+      var lastDataJson = '';
+
+      var quotes = [
+        "Count your life by smiles, not tears. Count your age by friends, not years.",
+        "May this year bring you new opportunities, great health, and endless happiness!",
+        "The best is yet to come—wishing you a year filled with success and joy."
+      ];
+
+      function esc(s) {
+        return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      }
+
+      function updateBadge(totalForMe) {
+        lastTotalForMe = totalForMe;
+        var modalOpen = document.getElementById('birthday-modal').style.display === 'flex';
+        if (modalOpen) {
+          localStorage.setItem(seenKey, String(totalForMe));
+          document.getElementById('birthday-badge').style.display = 'none';
+          return;
+        }
+        var seen = parseInt(localStorage.getItem(seenKey) || '0', 10);
+        var unread = Math.max(0, totalForMe - seen);
+        var badge = document.getElementById('birthday-badge');
+        if (unread > 0) {
+          badge.textContent = unread;
+          badge.style.display = 'inline-block';
+        } else {
+          badge.style.display = 'none';
+        }
+      }
+
+      function markSeen() {
+        localStorage.setItem(seenKey, String(lastTotalForMe));
+        document.getElementById('birthday-badge').style.display = 'none';
+      }
+
+      function renderChatBox(empNum, partnerName, messages, isMe) {
+        var boxId = 'chat_' + empNum + '_' + partnerName.replace(/[^a-zA-Z0-9]/g, '_');
+        var out = '<div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:12px; margin-bottom:10px;">';
+        if (isMe) {
+          out += '<div style="font-size:12px; font-weight:800; color:#1e3a5f; margin-bottom:8px; padding-bottom:6px; border-bottom:1px solid #e2e8f0; display:flex; align-items:center; gap:6px;">';
+          out += '<span style="width:8px; height:8px; border-radius:50%; background:#4fa3a5; display:inline-block;"></span>';
+          out += 'Private chat with ' + esc(partnerName) + '</div>';
+        }
+        out += '<div class="bday-chat-msgs" style="max-height:170px; overflow-y:auto; margin-bottom:10px; display:flex; flex-direction:column; gap:6px;">';
+        if (!messages.length) {
+          out += '<div style="font-size:12px; color:#94a3b8; text-align:center; padding:8px 0;">Send a private birthday wish...</div>';
+        } else {
+          messages.forEach(function (m) {
+            var mineMsg = m.author_name.toLowerCase() === me.toLowerCase();
+            var align = mineMsg ? 'flex-end' : 'flex-start';
+            var bubbleBg = mineMsg ? '#e6f4f4' : '#ffffff';
+            var borderCol = mineMsg ? '#b8dfdf' : '#e2e8f0';
+
+            out += '<div style="align-self:' + align + '; max-width:85%; min-width:45%; background:' + bubbleBg + '; border:1px solid ' + borderCol + '; border-radius:12px; padding:8px 11px;">';
+            out += '<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:3px;">';
+            out += '<strong style="font-size:11.5px; color:#1e3a5f;">' + esc(m.author_name) + '</strong>';
+            out += '<span style="color:#94a3b8; font-size:10px; white-space:nowrap;">' + esc(m.time_str) + '</span></div>';
+            out += '<div style="font-size:12.5px; color:#334155; line-height:1.45;">' + esc(m.comment_text) + '</div>';
+            if (mineMsg) {
+              out += '<div style="margin-top:4px; text-align:right;"><button onclick="toggleEditBox(' + m.id + ')" style="background:none; border:none; padding:0; color:#4fa3a5; font-size:10.5px; font-weight:700; cursor:pointer;">Edit</button></div>';
+              out += '<div id="edit-box-' + m.id + '" style="display:none; gap:6px; margin-top:6px;">';
+              out += '<input id="edit-inp-' + m.id + '" type="text" value="' + esc(m.comment_text) + '" style="flex:1; padding:5px 9px; border:1px solid #cbd5e1; border-radius:12px; font-size:11.5px; background:#fff;">';
+              out += '<button onclick="saveBdayEdit(' + m.id + ')" style="background:#4fa3a5; color:#fff; border:none; border-radius:12px; padding:5px 10px; font-size:11px; font-weight:700; cursor:pointer;">Save</button>';
+              out += '<button onclick="toggleEditBox(' + m.id + ')" style="background:#e2e8f0; color:#475569; border:none; border-radius:12px; padding:5px 8px; font-size:11px; cursor:pointer;">Cancel</button>';
+              out += '</div>';
+            }
+            out += '</div>';
+          });
+        }
+        out += '</div>';
+
+        var ph = isMe ? ('Message ' + esc(partnerName) + '...') : 'Write a private birthday wish...';
+        out += '<div style="display:flex; gap:8px;">';
+        out += '<input id="inp-' + boxId + '" data-partner="' + esc(partnerName) + '" type="text" placeholder="' + ph + '" style="flex:1; padding:8px 14px; border:1px solid #cbd5e1; border-radius:20px; font-size:12.5px; outline:none; background:#ffffff;">';
+        out += '<button onclick="sendChatMsg(' + empNum + ', \'' + boxId + '\')" style="background:#4fa3a5; color:#fff; border:none; border-radius:20px; padding:8px 16px; font-size:12.5px; font-weight:700; cursor:pointer;">Send</button>';
+        out += '</div></div>';
+        return out;
+      }
+
+      window.loadBirthdays = function (autoOpen, forceRender) {
+        fetch(apiUrl + '?action=list&user=' + encodeURIComponent(me))
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (!data.birthdays || !data.birthdays.length) return;
+            if (isDashboard) {
+              document.getElementById('birthday-fab').style.display = 'flex';
+            }
+
+            var totalForMe = 0;
+            data.birthdays.forEach(function (b) {
+              var fullName = (b.emp_firstname + ' ' + b.emp_lastname).trim();
+              var isMe = fullName.toLowerCase() === me.toLowerCase();
+              if (isMe) {
+                totalForMe += b.likes.filter(function (n) { return n.toLowerCase() !== me.toLowerCase(); }).length;
+              }
+              b.chats.forEach(function (ch) {
+                ch.messages.forEach(function (m) {
+                  if (m.author_name.toLowerCase() !== me.toLowerCase()) {
+                    totalForMe += 1;
+                  }
+                });
+              });
+            });
+            updateBadge(totalForMe);
+
+            var jsonStr = JSON.stringify(data.birthdays);
+            var activeEl = document.activeElement;
+            var isTyping = activeEl && activeEl.tagName === 'INPUT' && document.getElementById('birthday-modal').contains(activeEl);
+            if (!forceRender && (jsonStr === lastDataJson || isTyping)) {
+              return;
+            }
+            lastDataJson = jsonStr;
+
+            var html = '';
+            var html = '<div style="font-size:13px; font-weight:800; color:#4fa3a5; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:12px;">Today\'s Birthdays (' + data.birthdays.length + ')</div>';
+            data.birthdays.forEach(function (b, idx) {
+              var fullName = (b.emp_firstname + ' ' + b.emp_lastname).trim();
+              var isMe = fullName.toLowerCase() === me.toLowerCase();
+              var title = (isMe ? ('Happy Birthday, ' + esc(b.emp_firstname) + '!') : ("Today is " + esc(fullName) + "'s Birthday!"));
+              var quote = quotes[idx % quotes.length];
+
+              html += '<div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:16px; padding:18px; margin-bottom:16px; box-shadow:0 4px 14px rgba(15,23,42,0.05);">';
+              html += '<div style="text-align:center; margin-bottom:14px;">';
+              html += '<div style="font-size:34px; line-height:1.1;">&#127874;</div>';
+              html += '<h2 style="margin:6px 0 4px; color:#1e3a5f; font-size:18px; font-weight:800;">' + title + '</h2>';
+              if (isMe) {
+                html += '<p style="margin:0; color:#64748b; font-size:12.5px; font-style:italic;">"' + esc(quote) + '"</p>';
+              }
+              html += '</div>';
+
+              var likeBtnBg = (!isMe && b.likedByMe) ? '#fef2f2' : '#f8fafc';
+              var likeBtnBorder = (!isMe && b.likedByMe) ? '#fca5a5' : '#cbd5e1';
+              var likeAttr = isMe ? 'disabled style="background:' + likeBtnBg + '; border:1px solid ' + likeBtnBorder + '; border-radius:20px; padding:5px 14px; cursor:default; font-size:13px; font-weight:700; display:inline-flex; align-items:center; gap:6px; color:#334155;"'
+                                  : 'onclick="toggleBdayLike(' + b.emp_number + ')" style="background:' + likeBtnBg + '; border:1px solid ' + likeBtnBorder + '; border-radius:20px; padding:5px 14px; cursor:pointer; font-size:13px; font-weight:700; display:inline-flex; align-items:center; gap:6px; color:#334155;"';
+
+              html += '<div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">';
+              html += '<button ' + likeAttr + '><span style="color:#ef4444;">&#10084;&#65039;</span> ' + b.likes.length + '</button>';
+              if (b.likes.length === 1) {
+                html += '<span style="font-size:12px; color:#64748b;">Liked by <strong>' + esc(b.likes[0]) + '</strong></span>';
+              } else if (b.likes.length > 1) {
+                var othersCount = b.likes.length - 1;
+                html += '<span style="font-size:12px; color:#64748b;">Liked by <strong>' + esc(b.likes[0]) + '</strong> &amp; <a href="javascript:void(0)" onclick="toggleLikesList(' + b.emp_number + ')" style="color:#4fa3a5; font-weight:700; text-decoration:underline;">' + othersCount + (othersCount === 1 ? ' other' : ' others') + '</a></span>';
+                html += '<div id="likes-list-' + b.emp_number + '" style="display:none; width:100%; background:#f1f5f9; border-radius:8px; padding:8px 12px; font-size:12px; color:#334155;">' + esc(b.likes.join(', ')) + '</div>';
+              }
+              html += '</div>';
+
+              if (isMe) {
+                if (!b.chats.length) {
+                  html += '<div style="font-size:12px; color:#94a3b8; text-align:center; padding:10px; background:#f8fafc; border-radius:10px; border:1px dashed #cbd5e1;">No private wishes received yet.</div>';
+                } else {
+                  b.chats.forEach(function (ch) {
+                    html += renderChatBox(b.emp_number, ch.partner, ch.messages, true);
+                  });
+                }
+              } else {
+                var myMsgs = b.chats.length ? b.chats[0].messages : [];
+                html += renderChatBox(b.emp_number, me, myMsgs, false);
+              }
+
+              html += '</div>';
+            });
+
+            var listEl = document.getElementById('birthday-list');
+            var prevScroll = listEl.scrollTop;
+            listEl.innerHTML = html;
+            listEl.scrollTop = prevScroll;
+            document.querySelectorAll('.bday-chat-msgs').forEach(function (box) {
+              box.scrollTop = box.scrollHeight;
+            });
+
+            var modalKey = 'bday_team_' + me + '_' + todayStr;
+            if (autoOpen && !sessionStorage.getItem(modalKey)) {
+              document.getElementById('birthday-modal').style.display = 'flex';
+              sessionStorage.setItem(modalKey, '1');
+              markSeen();
+            }
+          });
+      };
+
+      window.openBirthdayModal = function () {
+        document.getElementById('birthday-modal').style.display = 'flex';
+        markSeen();
+        loadBirthdays(false, true);
+      };
+
+      window.toggleLikesList = function (empNum) {
+        var el = document.getElementById('likes-list-' + empNum);
+        if (el) el.style.display = el.style.display === 'block' ? 'none' : 'block';
+      };
+
+      window.toggleEditBox = function (cmtId) {
+        var box = document.getElementById('edit-box-' + cmtId);
+        if (box) box.style.display = box.style.display === 'flex' ? 'none' : 'flex';
+      };
+
+      window.saveBdayEdit = function (cmtId) {
+        var inp = document.getElementById('edit-inp-' + cmtId);
+        if (!inp || !inp.value.trim()) return;
+        fetch(apiUrl + '?action=edit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: cmtId, author: me, comment: inp.value.trim() })
+        }).then(function () { loadBirthdays(false, true); });
+      };
+
+      window.toggleBdayLike = function (empNum) {
+        fetch(apiUrl + '?action=like', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ emp_number: empNum, author: me })
+        }).then(function () { loadBirthdays(false, true); });
+      };
+
+      window.sendChatMsg = function (empNum, boxId) {
+        var inp = document.getElementById('inp-' + boxId);
+        if (!inp || !inp.value.trim()) return;
+        var partner = inp.getAttribute('data-partner');
+        fetch(apiUrl + '?action=comment', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ emp_number: empNum, author: me, thread_owner: partner, comment: inp.value.trim() })
+        }).then(function () { loadBirthdays(false, true); });
+      };
+
+      loadBirthdays(true, true);
+      setInterval(function () { loadBirthdays(false, false); }, 1500);
+    })();
+  </script>
+  
   {% if isTrialMode == true and showRemainingDays == true %}
     <style>
       .oxd-topbar {
@@ -80,3 +337,4 @@
   <script src="{{ publicPath }}/dist/js/chunk-vendors.js?v={{ assetsVersion }}"></script>
   <script src="{{ publicPath }}/dist/js/app.js?v={{ assetsVersion }}"></script>
 {% endblock %}
+

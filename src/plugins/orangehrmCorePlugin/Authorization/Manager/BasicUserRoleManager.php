@@ -815,6 +815,10 @@ class BasicUserRoleManager extends AbstractUserRoleManager
             }
         }
 
+       if ($selfPermission && !empty(array_intersect((array)$dataGroupName, ['personal_sensitive_information', 'job_details']))) {
+            $resourcePermission = $resourcePermission->orWith(new ResourcePermission(true, false, true, false));
+        }
+
         return $resourcePermission;
     }
 
@@ -832,7 +836,16 @@ class BasicUserRoleManager extends AbstractUserRoleManager
             $dataGroupPermissionFilterParams->getEntities()
         );
         $dataGroupPermissionFilterParams->setUserRoles($filteredRoles);
-        return $this->getDataGroupService()->getDataGroupPermissionCollection($dataGroupPermissionFilterParams);
+        $collection = $this->getDataGroupService()->getDataGroupPermissionCollection($dataGroupPermissionFilterParams);
+        if ($dataGroupPermissionFilterParams->isSelfPermissions()) {
+            foreach (['personal_sensitive_information', 'job_details'] as $dg) {
+                if (empty($dataGroupPermissionFilterParams->getDataGroups()) || in_array($dg, $dataGroupPermissionFilterParams->getDataGroups())) {
+                    $existing = $collection->has($dg) ? $collection->get($dg) : new ResourcePermission(false, false, false, false);
+                    $collection->set($dg, $existing->orWith(new ResourcePermission(true, false, true, false)));
+                }
+            }
+        }
+        return $collection;
     }
 
     public function getModuleDefaultPage(string $module): ?string
@@ -949,3 +962,4 @@ class BasicUserRoleManager extends AbstractUserRoleManager
         return $quickLaunchList;
     }
 }
+
